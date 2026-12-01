@@ -2,18 +2,37 @@
 
 @{
     ViewData["Title"] = "Question Maker";
+	var dir = System.IO.Path.Combine(Directory.GetCurrentDirectory(), @"wwwroot\uploads");
+    if (!Directory.Exists(dir))
+    {
+        Directory.CreateDirectory(dir);
+    }
+    var files = Directory.GetFiles(dir);
+    int length = files.Length;
+    string[] filenames = new String[length];
+    foreach (var path in files)
+    {
+        filenames[--length] = System.IO.Path.GetFileName(path);
+    }
 }
 
 <div class="text-center">
     <h1 class="display-4">Welcome</h1>
 
     <form asp-action="QuestionMaker" method="post" class="mt-4" name="myForm">
+        @if (Model.AIExplanation != "")
+        {
+            <div id="AIExplanation">
+                <h4>AI Explanation</h4>
+                <textarea asp-for="AIExplanation" class="form-control auto-resize" rows="1" placeholder="AI Explanation" data-original="@Model.AIExplanation"></textarea>
+            </div>
+        }
         <h4>Question ID</h4>
         <div class="mb-3">
             <textarea asp-for="Question.QID" class="form-control auto-resize" rows="1" placeholder="Question ID" data-original="@Model.Question.QID"></textarea>
         </div>
         <div class="mb-3">
-            <input type="radio" asp-for="Question.QType" value="Xyz" id="XyzButton" data-original="@(Model.Question.QType == "Xyz" ? "true" : "false")" > Xyz
+            <input type="radio" asp-for="Question.QType" value="Xyz" id="XyzButton" data-original="@(Model.Question.QType == "Xyz" ? "true" : "false")"> Xyz
             <input type="radio" asp-for="Question.QType" value="Truth" id="TruthButton" data-original="@(Model.Question.QType == "Truth" ? "true" : "false")"> Truth
         </div>
         <h4>Variable Code</h4>
@@ -55,15 +74,31 @@
             - Remove Incorrect
         </button>
         <div class="mb-3">
-            <input type="radio" asp-for="CompleteQuestion" value="true" id="complete with ai"> Complete with ai
-            <input type="radio" asp-for="CompleteQuestion" value="false" id="don't complete with ai"> Save file
+            <input type="radio" asp-for="QuestionMakerCode" value="complete" id="complete with ai"> Complete with AI
+            <input type="radio" asp-for="QuestionMakerCode" value="check all" id="check all with ai"> Check all with AI
+            <input type="radio" asp-for="QuestionMakerCode" value="save" id="save file"> Save file
         </div>
-        <textarea hidden asp-for="Prompt" class="form-control auto-resize" rows="1" placeholder="AI Prompt" data-original="@Model.Prompt" id="Prompt"></textarea>
+        <div id="ai view" hidden>
+            <textarea asp-for="Prompt" class="form-control auto-resize" rows="1" placeholder="AI Prompt" data-original="@Model.Prompt" id="Prompt"></textarea>
+            <label for="File">Choose a File:</label>
+            <select asp-for="File" id="fileselect">
+                @foreach (var file in filenames)
+                {
+                    <option value="@file">@file</option>
+                }
+            </select>
+            <h2>Select AI type</h2>
+            <div class="mb-3">
+                <input type="radio" asp-for="AIModel" value="gemini"> Gemini AI
+                <input type="radio" asp-for="AIModel" value="localAI"> Local AI
+            </div>
+        </div>
         <input type="hidden" asp-for="AIInvolvement" id="AIInvolvement"/>
         <button type="submit" class="btn btn-primary">Submit</button>
     </form>
     
     <pre id="json" style="text-align: left"></pre>
+    CompleteQuestion
 </div>
 
 <script>
@@ -122,16 +157,14 @@
         document.getElementById("json").textContent =  JSON.stringify(json, null, 2);
     }, 1000);
     
+    const prompt = document.getElementById("ai view");
 
-    const selectedOption = document.querySelector('input[name="CompleteQuestion"]:checked');
-    const prompt = document.getElementById("Prompt");
-
-    document.querySelectorAll('input[name="CompleteQuestion"]').forEach(radio => {
+    document.querySelectorAll('input[name="QuestionMakerCode"]').forEach(radio => {
         radio.addEventListener("change", () => {
-            const selectedOption = document.querySelector('input[name="CompleteQuestion"]:checked');
-            const prompt = document.getElementById("Prompt");
+            const selectedOption = document.querySelector('input[name="QuestionMakerCode"]:checked');
+            const prompt = document.getElementById("ai view");
 
-            prompt.hidden = selectedOption.value !== "true";
+            prompt.hidden = selectedOption.value === "save";
         });
     });
 
@@ -213,8 +246,7 @@
             }
         }
     }
-
-    // JavaScript
+    
     const XyzButton = document.getElementById("XyzButton");
 
     XyzButton.addEventListener("click", function() {

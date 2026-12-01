@@ -120,8 +120,15 @@ public class HomeController : Controller
 	[HttpPost]
 	public async Task<IActionResult> QuestionMaker(HomeViewModel model)
     {
-		if (model.CompleteQuestion) {
+		if (model.QuestionMakerCode == "complete") 
+		{
 			await _backend.completeQuestion(model);
+			ModelState.Clear();
+			model.AIInvolvement += " AI Assisted";
+		}
+		else if (model.QuestionMakerCode == "check all")
+		{
+			await _backend.CheckAll(model);
 			ModelState.Clear();
 			model.AIInvolvement += " AI Assisted";
 		}
