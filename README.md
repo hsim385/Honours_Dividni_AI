@@ -6,7 +6,11 @@ The Dividni AI Helper is an AI interface application designed for use with the D
 ### Prerequisites
 + Python 3 (developed and tested using Python 3.15.2).
 + .NET 10 SDK.
++ Gemini Api Key
 ### Project Setup:
+
+#### Gemini Api Setup
+Before running the gemini AI you will need to add your Gemini API key to your environment variables. A guide is provided in googles official documentation https://aistudio.google.com/docs/api-key#set-api-env-var.
 
 #### Python Requirements
 This program relies on a Python virtual environment (venv) to run, this is used for the AI connections, since python has a more extensive ecosystem of AI and machine learning tools than C#.

@@ -450,6 +450,47 @@ public class Backend : IBackend
         
 		return model;
 	}
+	
+	public async Task<HomeViewModel> CheckGrammar(HomeViewModel model)
+	{
+		string prompt = "This question is complete, " +
+		                "you will be given the values for the fields and required to check both the correct and incorrect question fields, " +
+		                "as well as the stem in order to correct the grammar, " +
+		                "punctuation and other language features. " +
+		                "Please return the full C# file for the question. " +
+		                "ensure the file respects the requirements given to you.";
+		
+		prompt = await questionStringify(model, prompt);
+
+        
+        
+		model.Question = await cSharpToJson(await AskAI(prompt, model.File, model.AIModel));
+        
+		return model;
+	}
+	
+	public async Task<HomeViewModel> CheckLogic(HomeViewModel model)
+	{
+		string prompt = "This question is complete, " +
+		                "you will be given the values for the fields and required to check both the correct and incorrect question fields, " +
+		                "as well as the stem in order to check for logical problems with the question, " +
+		                "such as questions where the answer can be concluded by the other answers instead of known knowledge, " +
+		                "or the question itself. " +
+		                "For example, if you had a question 'Mount Cook is the tallest mountain in NZ. Which of the following mountains are taller? Mt Everest, Denali or Mt Ruapehu.' " +
+		                "You can conclude that the answer is not Mt Ruapehu purely because you know it is in NZ, and as Mt cook is said to be the tallest in NZ Ruapehu can't be taller. " +
+		                "However you haven't actually used your knowledge of mountain heights, just location. " +
+		                "So if mountain height knowledge is what's being tested this question doesn't fully test it for all the mountains. " +
+		                "Please return the full C# file for the question. " +
+		                "ensure the file respects the requirements given to you.";
+		
+		prompt = await questionStringify(model, prompt);
+
+        
+        
+		model.Question = await cSharpToJson(await AskAI(prompt, model.File, model.AIModel));
+        
+		return model;
+	}
 
 	public async Task<bool> DeleteFile(string File)
 	{

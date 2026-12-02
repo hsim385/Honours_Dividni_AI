@@ -16,6 +16,9 @@
     }
 }
 
+
+<link rel="stylesheet" href="~/css/QuestionMaker.css" asp-append-version="true" />
+
 <div class="text-center">
     <h1 class="display-4">Welcome</h1>
 
@@ -73,10 +76,21 @@
         <button type="button" class="btn btn-outline-danger btn-sm" onclick="deleteIncorrectAnswer()">
             - Remove Incorrect
         </button>
-        <div class="mb-3">
-            <input type="radio" asp-for="QuestionMakerCode" value="complete" id="complete with ai"> Complete with AI
-            <input type="radio" asp-for="QuestionMakerCode" value="check all" id="check all with ai"> Check all with AI
-            <input type="radio" asp-for="QuestionMakerCode" value="save" id="save file"> Save file
+        <div class="question-maker">
+            <input type="radio" asp-for="QuestionMakerCode" value="complete" id="complete-with-ai">
+            <label for="complete-with-ai">Complete with AI</label>
+
+            <input type="radio" asp-for="QuestionMakerCode" value="check grammar" id="check-grammar-with-ai">
+            <label for="check-grammar-with-ai">Check grammar with AI</label>
+
+            <input type="radio" asp-for="QuestionMakerCode" value="check logic" id="check-logic-with-ai">
+            <label for="check-logic-with-ai">Check logic with AI</label>
+
+            <input type="radio" asp-for="QuestionMakerCode" value="check all" id="check-all-with-ai">
+            <label for="check-all-with-ai">Check all with AI</label>
+
+            <input type="radio" asp-for="QuestionMakerCode" value="save" id="save-file">
+            <label for="save-file">Save file</label>
         </div>
         <div id="ai view" hidden>
             <textarea asp-for="Prompt" class="form-control auto-resize" rows="1" placeholder="AI Prompt" data-original="@Model.Prompt" id="Prompt"></textarea>
@@ -96,7 +110,7 @@
         <input type="hidden" asp-for="AIInvolvement" id="AIInvolvement"/>
         <button type="submit" class="btn btn-primary">Submit</button>
     </form>
-    
+
     <pre id="json" style="text-align: left"></pre>
     CompleteQuestion
 </div>

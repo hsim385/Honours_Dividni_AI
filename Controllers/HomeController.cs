@@ -132,6 +132,18 @@ public class HomeController : Controller
 			ModelState.Clear();
 			model.AIInvolvement += " AI Assisted";
 		}
+		else if (model.QuestionMakerCode == "check grammar")
+		{
+			await _backend.CheckGrammar(model);
+			ModelState.Clear();
+			model.AIInvolvement += " AI Assisted";
+		}
+		else if (model.QuestionMakerCode == "check logic")
+		{
+			await _backend.CheckLogic(model);
+			ModelState.Clear();
+			model.AIInvolvement += " AI Assisted";
+		}
 		else
 		{
 			model.AIInvolvement = (model.AIInvolvement == "") ? "Human Made" : model.AIInvolvement;

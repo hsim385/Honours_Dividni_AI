@@ -10,5 +10,8 @@ public interface IBackend {
 	public Task<bool> DeleteFile(string File);
 	public Task<QuestionFields> cSharpToJson(string cSharp);
 	public Task<HomeViewModel> CheckAll(HomeViewModel model);
+	public Task<HomeViewModel> CheckGrammar(HomeViewModel model);
+	public Task<HomeViewModel> CheckLogic(HomeViewModel model);
+
  
 }
