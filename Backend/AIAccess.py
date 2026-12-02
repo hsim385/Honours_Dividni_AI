@@ -3,7 +3,6 @@ from google.genai import types
 import pathlib
 import json
 import sys
-import zipfile
 import io
 import os
 import asyncio

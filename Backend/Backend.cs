@@ -35,10 +35,15 @@ public class Backend : IBackend
     }
     public async Task<string> AskAI(string prompt, string filename, string AIModel)
     {
+	    
+	    string backendPath = Path.Combine(
+		    _webHost.ContentRootPath,
+		    "Backend"
+	    );
 
-		var filePath = Path.Combine(_webHost.WebRootPath, "..", "Backend", "Dividni_MegaPrompt.txt");
+		var MegaPrompt = Path.Combine(backendPath, "Dividni_MegaPrompt.txt");
 
-		string text = System.IO.File.ReadAllText(filePath);
+		string text = System.IO.File.ReadAllText(MegaPrompt);
 
 		// System.Console.WriteLine(_options.Instructions);
 		string fullPrompt = text +
@@ -91,24 +96,29 @@ public class Backend : IBackend
 //             .GetProperty("text")
 //             .GetString();
 
-
-
-
-        // Locate Python script using an absolute path
-		string scriptPath = Path.Combine(
-		    _webHost.ContentRootPath,
-		    "Backend",
+	    string scriptPath = Path.Combine(
+		    backendPath,
 		    "AIAccess.py"
-		);
+	    );
 
-		Console.WriteLine($"Python script: {scriptPath}");
-		Console.WriteLine($"Script exists: {System.IO.File.Exists(scriptPath)}");
+	    string pythonPath = Path.Combine(
+		    backendPath,
+		    "venv",
+		    "Scripts",
+		    "python.exe"
+	    );
+
+	    Console.WriteLine($"Python script: {scriptPath}");
+	    Console.WriteLine($"Script exists: {System.IO.File.Exists(scriptPath)}");
+
+	    Console.WriteLine($"Python executable: {pythonPath}");
+	    Console.WriteLine($"Python exists: {System.IO.File.Exists(pythonPath)}");
 
 		// Configure Python process
-		ProcessStartInfo start = new ProcessStartInfo
-		{
-		    FileName = "py.exe",
-		    WorkingDirectory = _webHost.ContentRootPath,
+	    ProcessStartInfo start = new ProcessStartInfo
+	    {
+		    FileName = pythonPath,
+		    WorkingDirectory = backendPath,
 		    UseShellExecute = false,
 		    RedirectStandardInput = true,
 		    RedirectStandardOutput = true,
@@ -116,9 +126,8 @@ public class Backend : IBackend
 		    StandardOutputEncoding = Encoding.UTF8,
 		    StandardErrorEncoding = Encoding.UTF8,
 		    CreateNoWindow = true
-		};
+	    };
 
-		start.ArgumentList.Add("-3.12");
 		start.ArgumentList.Add("-u");
 		start.ArgumentList.Add(scriptPath);
 
