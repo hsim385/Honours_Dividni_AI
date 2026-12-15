@@ -12,6 +12,7 @@ public interface IBackend {
 	public Task<HomeViewModel> CheckAll(HomeViewModel model);
 	public Task<HomeViewModel> CheckGrammar(HomeViewModel model);
 	public Task<HomeViewModel> CheckLogic(HomeViewModel model);
+	public string RemoveCodeFences(string text);
 
  
 }

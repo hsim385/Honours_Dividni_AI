@@ -12,7 +12,7 @@ from ollama import chat
 from pathlib import Path
 # importing required modules
 from pypdf import PdfReader
-import fitz  # pip install --upgrade pip; pip install --upgrade pymupdf
+import pymupdf # pip install --upgrade pip; pip install --upgrade pymupdf
 from tqdm import tqdm  # pip install tqdm
 
 sys.stdout.reconfigure(encoding="utf-8")
@@ -78,13 +78,13 @@ async def callLocalAI(filepath, prompt):
     images = []
     for each_path in os.listdir(root):
         if Path(filepath).name in each_path:
-            doc = fitz.Document((os.path.join(root, each_path)))
+            doc = pymupdf.Document((os.path.join(root, each_path)))
     
             for i in tqdm(range(len(doc)), desc="pages"):
                 for img in tqdm(doc.get_page_images(i), desc="page_images"):
                     xref = img[0]
                     image = doc.extract_image(xref)
-                    pix = fitz.Pixmap(doc, xref)
+                    pix = pymupdf.Pixmap(doc, xref)
                     pix.save(os.path.join(workdir, "%s_p%s-%s.png" % (each_path[:-4], i, xref)))
                     images.append(os.path.join(workdir, "%s_p%s-%s.png" % (each_path[:-4], i, xref)))
     

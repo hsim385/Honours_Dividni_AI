@@ -25,7 +25,6 @@ public class Backend : IBackend
     public Backend(IOptions<AIOptions> options, IWebHostEnvironment webHost)
     {
         _options = options.Value;
-        // _client = new GoogleAI(_options.ApiKey);
         _client = new Client();
         _webHost = webHost;
     }
@@ -54,47 +53,6 @@ public class Backend : IBackend
         					"The client requested one question with the following prompt:\n" +
 							prompt;
         
-        //Console.WriteLine(fullPrompt);
-        
-//         var requestBody = new
-//         {
-//             contents = new[]
-//             {
-//                 new
-//                 {
-//                     role = "user",
-//                     parts = new[]
-//                     {
-//                         new { text = _options.Instructions },
-//                         new { text = fullPrompt }
-//                     }
-//                 }
-//             }
-//         };
-//         
-//         string json = JsonSerializer.Serialize(requestBody);
-//
-//         var httpClient = _client; // assume already initialized with API key headers
-//
-//         var response = await httpClient.PostAsync(
-//             "https://generativelanguage.googleapis.com/v1/models/gemini-1.5-pro:generateContent",
-//             new StringContent(json, Encoding.UTF8, "application/json")
-//         );
-//
-//         response.EnsureSuccessStatusCode();
-//
-//         var responseJson = await response.Content.ReadAsStringAsync();
-//
-// // Deserialize if needed
-//         var result = JsonSerializer.Deserialize<JsonElement>(responseJson);
-//
-// // Extract text
-//         string output = result
-//             .GetProperty("candidates")[0]
-//             .GetProperty("content")
-//             .GetProperty("parts")[0]
-//             .GetProperty("text")
-//             .GetString();
 
 	    string scriptPath = Path.Combine(
 		    backendPath,
@@ -288,11 +246,7 @@ public class Backend : IBackend
 
             return temp;
         }
-        
-        string RemoveCodeFences(string text)
-        {
-            return Regex.Replace(text, @"```[a-zA-Z]*\n?|```", "").Trim();
-        }
+       
 
         string FindSubstring(string text, string start, string end)
         {
@@ -312,6 +266,11 @@ public class Backend : IBackend
             return "Placeholder";
         }
 	}
+
+	public string RemoveCodeFences(string text)
+        {
+            return Regex.Replace(text, @"```[a-zA-Z]*\n?|```", "").Trim();
+        }
 
     public async Task<bool> saveQuestion(HomeViewModel model)
     {

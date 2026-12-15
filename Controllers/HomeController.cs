@@ -67,7 +67,7 @@ public class HomeController : Controller
 	    });
     }
 
-	[HttpPost("/api/prompt")]
+	[HttpPost("/api/prompt/csharp")]
 	public async Task<IActionResult> IndexAPI([FromBody] PromptRequest model)
 	{
 		if (string.IsNullOrWhiteSpace(model.Prompt))
@@ -75,7 +75,8 @@ public class HomeController : Controller
 			return BadRequest("Invalid prompt");
 		}
 
-		string file = await _backend.AskAI(model.Prompt, model.File, model.AIModel);
+		string response = await _backend.AskAI(model.Prompt, model.File, model.AIModel);
+		string file = _backend.RemoveCodeFences(response);
 
 		byte[] fileBytes = System.Text.Encoding.UTF8.GetBytes(file);
 
@@ -84,9 +85,6 @@ public class HomeController : Controller
 			"text/plain",
 			"GeneratedCode.cs"
 		);
-		//
-		// model.Response = await _backend.AskAI(model.Prompt);
-		// return View(model);
 	}
 	
     [HttpGet]
